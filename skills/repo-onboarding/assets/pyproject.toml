@@ -1,0 +1,14 @@
+[project]
+name = "{{PROJECT_SLUG}}"
+version = "0.1.0"
+description = "{{PROJECT_DESCRIPTION}}"
+requires-python = ">={{PYTHON_VERSION}}"
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py{{PYTHON_VERSION_NODOT}}"
+
+[tool.black]
+line-length = 100
+target-version = ["py{{PYTHON_VERSION_NODOT}}"]

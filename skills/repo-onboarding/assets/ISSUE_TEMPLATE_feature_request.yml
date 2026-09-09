@@ -1,0 +1,19 @@
+name: Feature / improvement
+description: Suggest a new feature or an improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's the motivation?
+      description: What's missing, or what would this improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes

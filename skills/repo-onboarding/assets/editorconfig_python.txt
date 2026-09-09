@@ -1,0 +1,4 @@
+
+# Python's community convention (PEP 8) is 4 spaces.
+[*.py]
+indent_size = 4
