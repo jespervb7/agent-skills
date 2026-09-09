@@ -35,3 +35,9 @@ gh skill update
   Dependabot, `.gitignore`/`.gitattributes`/`.editorconfig`, AI assistant
   instructions, and language tooling for supported stacks). Always asks
   clarifying questions before creating anything.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how skills in this repo are
+structured and how to add a new one. See [SECURITY.md](SECURITY.md) for
+the security policy and [LICENSE](LICENSE) for licensing.

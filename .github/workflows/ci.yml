@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pyyaml yamllint
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          python - <<'PY'
+          import glob
+          import sys
+          import yaml
+
+          failed = False
+          for path in sorted(glob.glob("skills/*/SKILL.md")):
+              with open(path, encoding="utf-8") as f:
+                  content = f.read()
+
+              if not content.startswith("---"):
+                  print(f"{path}: missing YAML frontmatter")
+                  failed = True
+                  continue
+
+              end = content.find("\n---", 3)
+              if end == -1:
+                  print(f"{path}: unterminated YAML frontmatter")
+                  failed = True
+                  continue
+
+              try:
+                  data = yaml.safe_load(content[3:end]) or {}
+              except yaml.YAMLError as exc:
+                  print(f"{path}: invalid YAML frontmatter: {exc}")
+                  failed = True
+                  continue
+
+              for field in ("name", "description"):
+                  if not data.get(field):
+                      print(f"{path}: missing required frontmatter field '{field}'")
+                      failed = True
+
+          sys.exit(1 if failed else 0)
+          PY
+
+      - name: Lint YAML files
+        run: yamllint .
