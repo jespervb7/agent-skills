@@ -2,44 +2,36 @@
 
 This is a solo-maintained repo of [Agent Skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)
 shared across projects. It's kept on GitHub mainly so skills can be
-installed with `gh skill install` from anywhere, not as an open
+installed with `gh skill install` or APM from anywhere, not as an open
 contribution project — but issues and PRs are still welcome.
 
 ## Repo layout
 
 ```
-skills/
-  <skill-name>/
-    SKILL.md        # required: YAML frontmatter (name, description) + instructions
-    assets/         # optional: templates/files the skill reads and writes out
 plugins/
-  <plugin-name>/    # installable with APM, see docs/add-a-skill.md
-apm.yml             # lists the plugins; `apm pack` generates the marketplace.json files
+  <name>/
+    apm.yml           # plugin manifest for APM
+    plugin.json       # plugin manifest for Claude and Copilot
+    skills/<name>/
+      SKILL.md        # required: YAML frontmatter (name, description) + instructions
+      assets/         # optional: templates/files the skill reads and writes out
+    .apm/instructions/  # optional: rules that apply to certain paths
+apm.yml               # lists the plugins; `apm pack` generates the marketplace.json files
 ```
 
-Each skill lives in its own folder, named to match the skill's `name`
-field (kebab-case). The steps below are for `skills/`. For an APM plugin,
-follow [Add or change a skill](docs/add-a-skill.md).
+Each skill lives in its own plugin. The plugin folder and the skill folder
+both match the skill's `name` field (kebab-case).
 
 ## Adding or changing a skill
 
-1. Create `skills/<skill-name>/SKILL.md` with YAML frontmatter:
-   ```yaml
-   ---
-   name: <skill-name>
-   description: <one paragraph — what it does and when an agent should invoke it>
-   ---
-   ```
-   The `description` is what triggers the skill, so be specific about
-   the situations it applies to.
-2. Add any supporting templates/files under `skills/<skill-name>/assets/`.
-3. Validate locally before pushing (same checks CI runs):
+1. Follow [Add or change a skill](docs/add-a-skill.md).
+2. Validate locally before pushing (same check CI runs):
    ```bash
-   pip install pyyaml yamllint
+   pip install yamllint
    yamllint .
    ```
-   and confirm every `skills/*/SKILL.md` still starts with a `---`
-   frontmatter block containing `name` and `description`.
+   CI also checks that every `plugins/*/skills/*/SKILL.md` starts with a
+   `---` frontmatter block containing `name` and `description`.
 
 ## Checklist before opening a PR
 

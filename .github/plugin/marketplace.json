@@ -9,6 +9,12 @@
   },
   "plugins": [
     {
+      "name": "repo-onboarding",
+      "description": "Set up standard GitHub files and tooling in a repository.",
+      "version": "0.1.0",
+      "source": "./plugins/repo-onboarding"
+    },
+    {
       "name": "writing-docs",
       "description": "Write and edit documentation in my style.",
       "version": "0.1.0",

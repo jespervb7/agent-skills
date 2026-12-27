@@ -8,17 +8,19 @@ There is no application code or test suite — don't assume one exists.
 ## Layout
 
 ```
-skills/
-  <skill-name>/
-    SKILL.md        # required: YAML frontmatter (name, description) + instructions
-    assets/         # optional: templates/files the skill reads and writes out
 plugins/
-  <plugin-name>/    # installable with APM, see docs/add-a-skill.md
-apm.yml             # lists the plugins; `apm pack` generates the marketplace.json files
+  <name>/
+    apm.yml           # plugin manifest for APM
+    plugin.json       # plugin manifest for Claude and Copilot
+    skills/<name>/
+      SKILL.md        # required: YAML frontmatter (name, description) + instructions
+      assets/         # optional: templates/files the skill reads and writes out
+    .apm/instructions/  # optional: rules that apply to certain paths
+apm.yml               # lists the plugins; `apm pack` generates the marketplace.json files
 ```
 
-Current skills are `skills/repo-onboarding/` and the `writing-docs` plugin
-in `plugins/writing-docs/`. Never edit the `marketplace.json` files by
+Current plugins are `repo-onboarding` and `writing-docs`, with one skill
+each. Never edit the `marketplace.json` files by
 hand; follow [Add or change a skill](../docs/add-a-skill.md#publish).
 
 ## Conventions
@@ -32,8 +34,8 @@ hand; follow [Add or change a skill](../docs/add-a-skill.md#publish).
 - Keep a skill's instructions and its `assets/` templates in sync: if
   you change a placeholder name in `SKILL.md`'s text, update the asset
   files (and vice versa).
-- CI (`.github/workflows/ci.yml`) checks that every `skills/*/SKILL.md`
-  has valid, complete frontmatter and lints all YAML files with
+- CI (`.github/workflows/ci.yml`) checks that every
+  `plugins/*/skills/*/SKILL.md` has valid, complete frontmatter and lints all YAML files with
   `yamllint` (config in `.yamllint.yml`). Run `yamllint .` locally
   before pushing if you touched any YAML.
 

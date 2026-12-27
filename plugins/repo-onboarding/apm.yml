@@ -1,0 +1,6 @@
+name: repo-onboarding
+version: 0.1.0
+description: Set up standard GitHub files and tooling in a repository.
+author: Jespervb7
+targets: [claude, copilot]
+includes: auto

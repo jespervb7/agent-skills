@@ -13,6 +13,11 @@ marketplace:
     claude: {}
     copilot: {}
   packages:
+    - name: repo-onboarding
+      source: ./plugins/repo-onboarding
+      description: Set up standard GitHub files and tooling in a repository.
+      version: 0.1.0
+      tags: [github, scaffolding]
     - name: writing-docs
       source: ./plugins/writing-docs
       description: Write and edit documentation in my style.
@@ -23,5 +28,5 @@ marketplace:
 # devDependencies: `apm pack` refuses local paths under dependencies.
 devDependencies:
   apm:
+    - ./plugins/repo-onboarding
     - ./plugins/writing-docs
-    - ./skills/repo-onboarding

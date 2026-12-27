@@ -27,7 +27,12 @@ jobs:
           import yaml
 
           failed = False
-          for path in sorted(glob.glob("skills/*/SKILL.md")):
+          paths = sorted(glob.glob("plugins/*/skills/*/SKILL.md"))
+          if not paths:
+              print("no SKILL.md files found under plugins/")
+              failed = True
+
+          for path in paths:
               with open(path, encoding="utf-8") as f:
                   content = f.read()
 

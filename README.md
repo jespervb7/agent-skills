@@ -4,21 +4,22 @@ Shared [Agent Skills](https://docs.github.com/en/copilot/concepts/agents/about-a
 for AI coding agents (GitHub Copilot, Claude Code, and others that support
 the `SKILL.md` convention). There are two ways to install them:
 
-- [`gh skill`](#installing-a-skill) for the skills under `skills/`
-- [APM](#installing-with-apm) for the plugins under `plugins/`, which can
-  also carry rules that apply to certain paths
+- [APM](#installing-with-apm) adds a skill to one project, including any
+  rules that apply to certain paths
+- [`gh skill`](#installing-with-gh-skill) installs only the skill, for
+  every project on your machine
 
-## Installing a skill
+## Installing with gh skill
 
 ```bash
 # Install a specific skill globally (available in every project)
-gh skill install jespervb7/agent-skills repo-onboarding --scope user
+gh skill install jespervb7/agent-skills plugins/repo-onboarding/skills/repo-onboarding --scope user
 
 # Install everything in this repo
 gh skill install jespervb7/agent-skills --all --scope user
 
 # Preview a skill's contents before installing it
-gh skill preview jespervb7/agent-skills repo-onboarding
+gh skill preview jespervb7/agent-skills plugins/repo-onboarding/skills/repo-onboarding
 ```
 
 By default `gh skill install` targets GitHub Copilot; pass
@@ -62,19 +63,19 @@ If Git reports `Filename too long` on Windows, run
 
 ## Skills in this repo
 
-- [`repo-onboarding`](skills/repo-onboarding/SKILL.md) — scans a repo and
+- [`repo-onboarding`](plugins/repo-onboarding/skills/repo-onboarding/SKILL.md) — scans a repo and
   sets up standard GitHub scaffolding (README, LICENSE, CONTRIBUTING,
   CODE_OF_CONDUCT, SECURITY.md, issue/PR templates, CODEOWNERS,
   Dependabot, `.gitignore`/`.gitattributes`/`.editorconfig`, AI assistant
   instructions, and language tooling for supported stacks). Always asks
-  clarifying questions before creating anything. Install with `gh skill`.
+  clarifying questions before creating anything.
 - [`writing-docs`](plugins/writing-docs/skills/writing-docs/SKILL.md) —
   writes and edits documentation in my style, including everything in
-  `docs/` folders. Install with APM.
+  `docs/` folders.
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how skills in this repo are
-structured and how to add a new one, and
-[Add or change a skill](docs/add-a-skill.md) for APM plugins. See [SECURITY.md](SECURITY.md) for
+structured, and [Add or change a skill](docs/add-a-skill.md) for how to
+add a new one. See [SECURITY.md](SECURITY.md) for
 the security policy and [LICENSE](LICENSE) for licensing.

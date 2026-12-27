@@ -1,6 +1,6 @@
 # Add or change a skill
 
-How to get a new or updated skill into the [APM](https://microsoft.github.io/apm/) marketplace in this repository. For skills installed with `gh skill`, see [CONTRIBUTING](../CONTRIBUTING.md). Both tasks end with the same [Publish](#publish) steps, because other repositories only see what is in the generated catalogs.
+How to get a new or updated skill into the [APM](https://microsoft.github.io/apm/) marketplace in this repository. Both tasks end with the same [Publish](#publish) steps, because other repositories only see what is in the generated catalogs.
 
 ## Add a skill
 
@@ -11,6 +11,7 @@ How to get a new or updated skill into the [APM](https://microsoft.github.io/apm
      apm.yml
      plugin.json
      skills/<name>/SKILL.md
+     skills/<name>/assets/                      (optional)
      .apm/instructions/<name>.instructions.md   (optional)
    ```
 
