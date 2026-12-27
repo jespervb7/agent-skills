@@ -1,0 +1,20 @@
+name: jespervb7-skills
+version: 0.1.0
+description: Personal agent skills for Claude and GitHub Copilot, installable through APM.
+author: Jespervb7
+
+marketplace:
+  owner:
+    name: Jespervb7
+  # Each plugin has its own version in plugins/<name>/apm.yml.
+  versioning:
+    strategy: per_package
+  outputs:
+    claude: {}
+    copilot: {}
+  packages:
+    - name: writing-docs
+      source: ./plugins/writing-docs
+      description: Write and edit documentation in my style.
+      version: 0.1.0
+      tags: [documentation, writing]

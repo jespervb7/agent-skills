@@ -12,10 +12,14 @@ skills/
   <skill-name>/
     SKILL.md        # required: YAML frontmatter (name, description) + instructions
     assets/         # optional: templates/files the skill reads and writes out
+plugins/
+  <plugin-name>/    # installable with APM, see docs/add-a-skill.md
+apm.yml             # lists the plugins; `apm pack` generates the marketplace.json files
 ```
 
-Each skill lives in its own folder under `skills/`, named to match the
-skill's `name` field (kebab-case).
+Each skill lives in its own folder, named to match the skill's `name`
+field (kebab-case). The steps below are for `skills/`. For an APM plugin,
+follow [Add or change a skill](docs/add-a-skill.md).
 
 ## Adding or changing a skill
 

@@ -2,9 +2,8 @@
 
 This repo is a personal collection of [Agent Skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) —
 reusable `SKILL.md` instruction sets installed globally into other
-projects via `gh skill install` (see [README.md](README.md)). There is
-no application code, build system, package manifest, or test suite —
-don't assume one exists.
+projects via `gh skill install` or APM (see [README.md](README.md)).
+There is no application code or test suite — don't assume one exists.
 
 ## Layout
 
@@ -13,9 +12,14 @@ skills/
   <skill-name>/
     SKILL.md        # required: YAML frontmatter (name, description) + instructions
     assets/         # optional: templates/files the skill reads and writes out
+plugins/
+  <plugin-name>/    # installable with APM, see docs/add-a-skill.md
+apm.yml             # lists the plugins; `apm pack` generates the marketplace.json files
 ```
 
-Currently the only skill is `skills/repo-onboarding/`.
+Current skills are `skills/repo-onboarding/` and the `writing-docs` plugin
+in `plugins/writing-docs/`. Never edit the `marketplace.json` files by
+hand; follow [Add or change a skill](docs/add-a-skill.md#publish).
 
 ## Conventions
 
