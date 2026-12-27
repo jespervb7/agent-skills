@@ -14,3 +14,6 @@
 *.gif binary
 *.ico binary
 *.pdf binary
+
+# Stop APM from listing its installed copies here; they are not committed.
+# apm: generated-marking off

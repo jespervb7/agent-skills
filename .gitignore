@@ -22,3 +22,10 @@ Thumbs.db
 # APM
 build/
 apm_modules/
+
+# This repo's own skills, copied here by `apm install`
+/.claude/skills/
+/.claude/rules/
+/.agents/skills/
+/.github/instructions/
+/apm.lock.yaml

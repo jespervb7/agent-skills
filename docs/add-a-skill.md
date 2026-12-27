@@ -19,7 +19,8 @@ How to get a new or updated skill into the [APM](https://microsoft.github.io/apm
 4. Add an instructions file only if the skill must apply to certain paths, like [the one in writing-docs](../plugins/writing-docs/.apm/instructions/writing-docs.instructions.md).
    Agents choose skills by their description, and a path rule makes that choice more reliable. Only [APM](https://microsoft.github.io/apm/) installs these rules.
 5. Add the plugin under `marketplace.packages` in the [root apm.yml](../apm.yml), with the same version.
-6. Continue with [Publish](#publish).
+6. Add its folder under `devDependencies` in the same file, so you can [use it in this repository](#use-the-skills-in-this-repository).
+7. Continue with [Publish](#publish).
 
 ## Change a skill
 
@@ -27,6 +28,15 @@ How to get a new or updated skill into the [APM](https://microsoft.github.io/apm
 2. Raise the version in the plugin's `apm.yml` and `plugin.json`, and in the [root apm.yml](../apm.yml).
    [Publish](#publish) fails if they differ.
 3. Continue with [Publish](#publish).
+
+## Use the skills in this repository
+
+1. [Install APM](https://microsoft.github.io/apm/getting-started/installation/).
+2. Run `apm install`.
+   It copies the skills under `devDependencies` in the [root apm.yml](../apm.yml) to the folders Claude and Copilot read.
+3. Run it again after changing a skill, because agents read the copies.
+
+The copies are ignored by Git, so that each skill exists only once in the repository. Every new clone needs its own `apm install`.
 
 ## Publish
 

@@ -18,3 +18,10 @@ marketplace:
       description: Write and edit documentation in my style.
       version: 0.1.0
       tags: [documentation, writing]
+
+# This repo uses its own skills, see docs/add-a-skill.md. Keep them under
+# devDependencies: `apm pack` refuses local paths under dependencies.
+devDependencies:
+  apm:
+    - ./plugins/writing-docs
+    - ./skills/repo-onboarding
