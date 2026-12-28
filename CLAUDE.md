@@ -2,20 +2,26 @@
 
 This repo is a personal collection of [Agent Skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) —
 reusable `SKILL.md` instruction sets installed globally into other
-projects via `gh skill install` (see [README.md](README.md)). There is
-no application code, build system, package manifest, or test suite —
-don't assume one exists.
+projects via `gh skill install` or APM (see [README.md](README.md)).
+There is no application code or test suite — don't assume one exists.
 
 ## Layout
 
 ```
-skills/
-  <skill-name>/
-    SKILL.md        # required: YAML frontmatter (name, description) + instructions
-    assets/         # optional: templates/files the skill reads and writes out
+plugins/
+  <name>/
+    apm.yml           # plugin manifest for APM
+    plugin.json       # plugin manifest for Claude and Copilot
+    skills/<name>/
+      SKILL.md        # required: YAML frontmatter (name, description) + instructions
+      assets/         # optional: templates/files the skill reads and writes out
+    .apm/instructions/  # optional: rules that apply to certain paths
+apm.yml               # lists the plugins; `apm pack` generates the marketplace.json files
 ```
 
-Currently the only skill is `skills/repo-onboarding/`.
+Current plugins are `repo-onboarding` and `writing-docs`, with one skill
+each. Never edit the `marketplace.json` files by
+hand; follow [Add or change a skill](docs/add-a-skill.md#publish).
 
 ## Conventions
 
@@ -28,8 +34,8 @@ Currently the only skill is `skills/repo-onboarding/`.
 - Keep a skill's instructions and its `assets/` templates in sync: if
   you change a placeholder name in `SKILL.md`'s text, update the asset
   files (and vice versa).
-- CI (`.github/workflows/ci.yml`) checks that every `skills/*/SKILL.md`
-  has valid, complete frontmatter and lints all YAML files with
+- CI (`.github/workflows/ci.yml`) checks that every
+  `plugins/*/skills/*/SKILL.md` has valid, complete frontmatter and lints all YAML files with
   `yamllint` (config in `.yamllint.yml`). Run `yamllint .` locally
   before pushing if you touched any YAML.
 
